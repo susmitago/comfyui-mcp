@@ -62,8 +62,11 @@ const links = (src) =>
   [...src.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]).filter((h) => !/^https?:|^mailto:/.test(h));
 
 /**
- * The anchor a heading generates. Mintlify lowercases, strips punctuation, and joins words
- * with hyphens; non-Latin scripts pass through unchanged.
+ * The anchor a heading generates on the published site: lowercase, straight quotes made
+ * typographic, `( ) : , ? ; ! * "` and backticks dropped, a dot inside a word and every space
+ * turned into a hyphen. All other characters stay, so `## Readiness & onboarding` is
+ * `#readiness-&-onboarding`. Compared with the live headings on 2026-12-26. This rule used to
+ * drop `&`, `/`, dashes and full-width punctuation as well, and passed links that led nowhere.
  *
  * This exists because translating a heading SILENTLY changes its anchor. `## Setup` is
  * `#setup`; translate it to `## 설정` and every `#setup` link — in this page and in every
@@ -76,19 +79,18 @@ const slugify = (heading) =>
     .replace(/^#{1,6}\s+/, '')
     .trim()
     .toLowerCase()
-    // \p{M} — COMBINING MARKS — are kept. They are not decoration: in Arabic, Hebrew, and the
-    // Indic scripts a mark is part of the word. Dropping them is a Latin-centric assumption,
-    // and it fired the moment a non-Latin locale arrived: the Arabic heading
-    // "3. تشغيل منسّق اللوحة" contains a shadda (U+0651, category Mn), so this slugified to
-    // ...منسق while the link written beside it kept the mark, and the gate reported a correct
-    // cross-page anchor as broken. Excluding marks here would have pushed a translator to
-    // "fix" the prose instead.
-    .replace(/[^\p{L}\p{N}\p{M}\s-]/gu, '')
-    // Each space becomes its own hyphen — runs are NOT collapsed. "readiness & onboarding"
-    // loses the ampersand and keeps both surrounding spaces, so Mintlify emits
-    // `readiness--onboarding` with two hyphens. Collapsing here reported two correct,
-    // English-inherited links as broken.
-    .replace(/\s/g, '-');
+    // Text in backticks keeps its straight quotes. A quote opens only after a space, a bracket
+    // or a dash; Mintlify closes one that starts the heading.
+    .replace(/`[^`]*`|["']/g, (m, at, all) => {
+      if (m.length > 1) return m;
+      const opens = at > 0 && /[\s([{«“—–-]/.test(all[at - 1]);
+      return m === '"' ? (opens ? '“' : '”') : opens ? '‘' : '’';
+    })
+    .replace(/[`():,?;!*"']/g, '')
+    .replace(/\.(?=\s|$)/g, '')
+    // Each space becomes its own hyphen — runs are NOT collapsed.
+    .replace(/[.\s]/g, '-')
+    .replace(/^-+/, '');
 
 const anchors = (src) => new Set((src.match(/^#{1,6} .+$/gm) || []).map(slugify));
 

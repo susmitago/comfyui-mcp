@@ -51,7 +51,7 @@ blindly re-queuing behind a stuck render:
   already running, so the agent doesn't stack behind it.
 - **Stall detection** — a passive WebSocket to ComfyUI tracks the running prompt / node /
   progress; a step that stops advancing past the threshold
-  ([`COMFYUI_MCP_STALL_S`](./configuration#panel-orchestrator--the-bridge), default 180s)
+  ([`COMFYUI_MCP_STALL_S`](./configuration#panel-orchestrator-&-the-bridge), default 180s)
   prepends a one-line STALL/BACKLOG note to the agent's next turn.
 - **Escalating cancel** — `queue` (action:"cancel") interrupts, **verifies** the job actually
   stopped

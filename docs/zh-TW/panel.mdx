@@ -101,7 +101,7 @@ Pod HTTPS 頁面的安全通道。接著在面板裡按「連線」。完整流�
   才會出現上手引導卡片。如果你儲存的選擇目前不能用，面板會**自動切換到一個已就緒的
   供應商**（你儲存的偏好會保留），而尚未就緒的供應商那一列會提供一個**「設定」**動作，
   幫你走完一次性的 `claude` / `codex login` 步驟。請看
-  [後端 → 準備狀態與上手引導](/backends#connect-time-readiness--onboarding)。
+  [後端 → 準備狀態與上手引導](/backends#connect-time-readiness-&-onboarding)。
 </Note>
 
 啟動協調器的應用程式可以使用 [`--control-stdio`](/orchestrator-stop)，在協調器閒置時將其停止。如果仍有待處理的工作，應用程式會收到拒絕原因。ComfyUI 會繼續執行。
@@ -329,7 +329,7 @@ Pod HTTPS 頁面的安全通道。接著在面板裡按「連線」。完整流�
 **停滯**並告知代理（這樣它就不會盲目地把工作繼續堆在一個卡住的工作後面）。門檻值就是
 **設定 → Comfy MCP Agent → 一般**底下的<strong>算圖停滯警告（秒）</strong>設定（預設 180 秒，範圍
 15–3600）。它會在連線時送出，而且是**即時**推送的 —— 改了不用重新連線就會生效。請看
-[設定 → `COMFYUI_MCP_STALL_S`](/configuration#panel-orchestrator--the-bridge)。
+[設定 → `COMFYUI_MCP_STALL_S`](/configuration#panel-orchestrator-&-the-bridge)。
 
 ## 背景分頁的可靠性
 

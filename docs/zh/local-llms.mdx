@@ -113,7 +113,7 @@ ollama pull gemma4:e2b      # capabilities: completion, vision, audio, tools, th
 真的收到了它们」*。拒绝会把音频拒给每一个只是没有能力 API 的端点；跑不起来的护栏不是
 判决 —— 但也不是确认，措辞就是这么说的。
 
-每个其他服务商做什么，见 [后端 → 音频输入](/zh/backends#音频输入--哪些后端老实说)。
+每个其他服务商做什么，见 [后端 → 音频输入](/zh/backends#音频输入-——-哪些后端，老实说)。
 
 ## 一条命令完成设置
 
@@ -347,7 +347,7 @@ ComfyUI 跑同一套任务，并对照服务器核实每一个结果，从不信
 元工具，加上实时画布用的 `panel_list_tools` / `panel_describe_tool` /
 `panel_call_tool`），所以即使 4B 模型也不会被 schema 淹死。默认模型：
 **`artokun/gemma4-comfyui-mcp:e4b`** —— [我们的 gemma4
-微调](#我们微调的本地模型免费推荐)，在这一套工具上训练（取代原版 `gemma4:e4b`，
+微调](#我们微调的本地模型（免费、推荐）)，在这一套工具上训练（取代原版 `gemma4:e4b`，
 以前的竞技场最佳）；用 `COMFYUI_MCP_OLLAMA_MODEL` 或面板的模型选择器覆盖，选择器
 列出你本地拉过的任何东西。预期相对前沿后端的诚实取舍：更慢的轮次（尤其是第一次，
 模型加载时）、没有视觉、没有对话回滚。

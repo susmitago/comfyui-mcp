@@ -99,7 +99,7 @@ you ⇄ panel (pick a provider) ⇄ loopback bridge ⇄ panel orchestrator ⇄ b
   登录时，才会出现上手引导卡片。如果你保存的选择当前不可用，面板会**自动切换到一个
   已就绪的服务商**（你保存的偏好会保留），而未就绪的服务商那一行会提供一个
   <strong>“设置”</strong>操作，帮你走完一次性的 `claude` / `codex login` 步骤。见
-  [后端 → 就绪状态与上手引导](/backends#connect-time-readiness--onboarding)。
+  [后端 → 就绪状态与上手引导](/backends#connect-time-readiness-&-onboarding)。
 </Note>
 
 启动编排器的应用可以使用 [`--control-stdio`](/orchestrator-stop) 在编排器空闲时将其停止。如果仍有待处理的工作，应用会收到拒绝原因。ComfyUI 会继续运行。
@@ -327,7 +327,7 @@ ChatGPT/Codex 走回环 HTTP MCP），因此[能力对等](/backends)是自动�
 **停滞**并告知智能体（这样它就不会盲目地把任务继续堆在一个卡住的任务后面）。阈值就是
 **设置 → Comfy MCP Agent → 通用**下的**渲染停滞警告（秒）**（默认 180 秒，范围
 15–3600）。它会在连接时下发，并且是**实时**推送的 —— 改了立刻生效，不用重连。见
-[配置 → `COMFYUI_MCP_STALL_S`](/configuration#panel-orchestrator--the-bridge)。
+[配置 → `COMFYUI_MCP_STALL_S`](/configuration#panel-orchestrator-&-the-bridge)。
 
 ## 后台标签页的可靠性
 
